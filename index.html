@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>undefined.lol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Video Layer -->
+  <div class="bg-layer" aria-hidden="true">
+    <video id="bgVideo" class="bg-media hidden" autoplay muted loop playsinline></video>
+    <img id="bgImage" class="bg-media hidden" alt="" />
+    <div class="bg-veil"></div>
+  </div>
+
+  <!-- Click-to-Enter Overlay -->
+  <div class="enter-overlay" id="enterOverlay" role="dialog" aria-modal="true" aria-label="Click to enter">
+    <div class="enter-box">
+      <div class="enter-moon" aria-hidden="true">☾</div>
+      <div class="enter-avatar" id="enterAvatar"></div>
+      <h2 class="enter-title" id="enterTitle">𝓾𝓷𝓭𝓮𝓯𝓲𝓷𝓮𝓭/洛玥</h2>
+      <p class="enter-hint">Click anywhere to enter · Enable audio</p>
+      <button type="button" class="enter-btn" id="enterBtn">ENTER ★☾</button>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand-pill">
+      <span class="brand-moon">☾</span>
+      <span id="chromeBrand">undefined.lol</span>
+    </div>
+
+    <nav class="top-tabs" aria-label="Primary navigation">
+      <button type="button" class="tab-btn active" data-goto="0">01 HOME</button>
+      <button type="button" class="tab-btn" data-goto="1">02 ABOUT</button>
+      <button type="button" class="tab-btn" data-goto="2">03 CODE</button>
+      <button type="button" class="tab-btn" data-goto="3">04 CONNECT</button>
+    </nav>
+
+    <div class="top-right">
+      <span class="clock-pill" id="chromeClock">TPE 00:00:00</span>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 4-Panel Full-Width (100vw) Horizontal Stage -->
+  <main id="stage" tabindex="0" aria-label="Horizontal portfolio gallery">
+    <div id="track">
+
+      <!-- PAGE 01: ECLIPSE HERO -->
+      <section class="panel panel-hero" data-index="0">
+        <div class="panel-inner hero-layout">
+          <div class="hero-avatar-col">
+            <div class="eclipse-frame">
+              <div class="eclipse-ring"></div>
+              <div class="hero-avatar" id="heroAvatar"></div>
+              <span class="lunar-badge">★☾</span>
+            </div>
+          </div>
+
+          <div class="hero-info-col">
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              <span>ONLINE · <strong id="heroMood">𝓵𝓪𝔃𝔂</strong></span>
+            </div>
+
+            <h1 class="hero-title" id="heroTitle">𝓾𝓷𝓭𝓮𝓯𝓲𝓷𝓮𝓭/洛玥</h1>
+            <p class="hero-role" id="heroRole"></p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn-accent" data-goto="1">About Me →</button>
+              <button type="button" class="btn-outline" data-goto="2">Tech Stack</button>
+              <button type="button" class="btn-outline" data-goto="3">Discord</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 02: LUNAR DOSSIER (ABOUT) -->
+      <section class="panel panel-about" data-index="1">
+        <div class="panel-inner">
+          <div class="section-kicker">02 / DOSSIER</div>
+          <h2 class="section-heading">About <span class="accent-text">Me</span></h2>
+
+          <div class="dossier-grid">
+            <div class="card about-main">
+              <div class="card-bar">
+                <span class="card-dot"></span>
+                <span id="readmeFilename">ABOUT.MD</span>
+                <span class="card-meta" id="readmeStats">UTF-8</span>
+              </div>
+              <p class="about-copy" id="readmeText"></p>
+              <div class="trait-row" id="traitRow"></div>
+            </div>
+
+            <div class="status-grid" id="statusGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 03: WORKSPACE (CODE FIXED EXPANDED + TERMINAL + STACK) -->
+      <section class="panel panel-code" data-index="2">
+        <div class="panel-inner">
+          <div class="section-kicker">03 / WORKSPACE</div>
+          <h2 class="section-heading">Code & <span class="accent-text">Stack</span></h2>
+
+          <div class="workspace-grid">
+            <!-- Permanently Expanded profile.ts -->
+            <div class="card code-card">
+              <div class="card-bar">
+                <span class="card-dot"></span>
+                <span>profile.ts</span>
+                <span class="card-meta" id="codeLines">15 LINES</span>
+              </div>
+              <pre class="code-body" id="codeBody"></pre>
+            </div>
+
+            <!-- Interactive Terminal -->
+            <div class="card term-card">
+              <div class="card-bar">
+                <span class="card-dot violet"></span>
+                <span id="termTitle">zsh — 𝓾𝓷𝓭𝓮𝓯𝓲𝓷𝓮𝓭</span>
+                <span class="card-meta">type "help"</span>
+              </div>
+              <div class="term-output" id="termOutput">
+                <div class="term-line mute">Type "help" to list available commands.</div>
+              </div>
+              <form class="term-form" id="termForm" autocomplete="off">
+                <span class="term-prompt">❯</span>
+                <input type="text" id="termInput" class="term-input" placeholder="help / whoami / skills / music / theme light" aria-label="Terminal command input" />
+              </form>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="card stack-card">
+              <div class="card-bar">
+                <span class="card-dot"></span>
+                <span>TECH STACK</span>
+                <span class="card-meta" id="stackCount">CLICK</span>
+              </div>
+              <div class="stack-body" id="stackBody"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 04: LUNAR CONNECT & OUTRO -->
+      <section class="panel panel-connect" data-index="3">
+        <div class="panel-inner connect-layout">
+          <div class="connect-left">
+            <div class="section-kicker">04 / CONNECT</div>
+            <h2 class="section-heading">Find Me <span class="accent-text">★☾</span></h2>
+            <p class="outro-line" id="outroHeading"></p>
+
+            <div class="socials-stack" id="socialsList"></div>
+
+            <div class="connect-actions">
+              <button type="button" class="btn-outline" id="copyDcIdBtn">Copy Discord ID</button>
+              <button type="button" class="btn-outline" data-goto="0">← Back to Home</button>
+            </div>
+
+            <div class="connect-foot">
+              <span id="endCopyright">© 2026 𝓾𝓷𝓭𝓮𝓯𝓲𝓷𝓮𝓭/洛玥</span>
+              <span>VISITS <strong id="visitorCount">001</strong></span>
+            </div>
+          </div>
+
+          <div class="connect-right" aria-hidden="true">
+            <div class="lunar-emblem">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="60" cy="60" r="52" stroke-dasharray="3 6" opacity="0.35"/>
+                <path d="M74 26A34 34 0 1 0 94 78 26 26 0 1 1 74 26Z" fill="currentColor" fill-opacity="0.14"/>
+                <path d="M84 32L86.5 39.5L94 42L86.5 44.5L84 52L81.5 44.5L74 42L81.5 39.5Z" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Music Dock + Progress Bar -->
+  <footer class="bottom-dock">
+    <div class="music-pill">
+      <button type="button" class="m-play" id="mPlay" aria-label="Play or pause music" title="Play / Pause">
+        <span class="eq-bars" id="eqBars"><i></i><i></i><i></i><i></i></span>
+      </button>
+
+      <div class="m-info">
+        <span class="m-title" id="mTrack">Destroy (毁灭) — Yue Xin</span>
+        <span class="m-status" id="mStatus">Click to play</span>
+      </div>
+
+      <button type="button" class="m-icon-btn" id="mMute" aria-label="Toggle mute" title="Mute / Unmute">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+
+      <input type="range" id="mVol" class="m-vol" min="0" max="100" step="1" value="20" aria-label="Volume" />
+
+      <button type="button" class="m-mv-btn" id="mMvBtn" title="Toggle YouTube mini player">MV</button>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="navBar"></div></div>
+  </footer>
+
+  <!-- YouTube Mini Player Dock -->
+  <div class="yt-dock" id="ytDock">
+    <div id="ytPlayerHost"></div>
+  </div>
+
+  <!-- Skill Detail Modal -->
+  <div class="modal-backdrop hidden" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="card modal-box">
+      <div class="card-bar">
+        <span class="card-dot"></span>
+        <span id="modalFile">stack/item.md</span>
+        <button type="button" class="modal-close" id="modalClose">Close ×</button>
+      </div>
+      <div class="modal-body">
+        <span class="modal-cat" id="modalCat">Category</span>
+        <h3 class="modal-title" id="modalTitle">Skill</h3>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <audio id="bgAudio" loop preload="metadata"></audio>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
