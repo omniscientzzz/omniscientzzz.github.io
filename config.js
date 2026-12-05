@@ -80,30 +80,30 @@ window.SITE_CONFIG = {
     }
   ],
 
-  // Panel 04 — Discord Bot Showcase (edit your bot info here!)
+  // Panel 04 — Discord Bot Showcase (Xiaoyue / 小玥)
   bot: {
-    name: "LuoYue Bot",
+    name: "Xiaoyue (小玥)",
     badge: "APP ✓",
-    status: "Online · 24/7",
-    avatarUrl: "",
-    tagline: "A fast, lightweight Discord bot built with Python for server utility, moderation, and custom commands.",
+    status: "13 Cogs · Python 3",
+    avatarUrl: "./assets/xiaoyue.jpg",
+    tagline: "A high-performance, modular Discord community & security bot built with Python and discord.py — featuring tickets, anti-nuke protection, weighted giveaways, music, and Components V2.",
     inviteUrl: "https://discord.com/users/1340667322020397116",
     stats: [
       { label: "STACK", value: "Python / discord.py" },
-      { label: "COMMANDS", value: "Slash (/)" },
-      { label: "UPTIME", value: "99.9%" }
+      { label: "MODULES", value: "13 Cogs + SQLite" },
+      { label: "ENGINE", value: "yt-dlp · Comp V2" }
     ],
     features: [
-      { title: "Slash Commands", desc: "Clean native /commands with autocomplete and fast response." },
-      { title: "Server Utility", desc: "Auto-roles, welcome cards, and quick moderation tools." },
-      { title: "Custom Modules", desc: "Modular cogs built to add new features without downtime." },
-      { title: "Low Latency", desc: "Optimized async Python event loop for instant feedback." }
+      { title: "Ticket Center & Transcripts", desc: "Multi-panel support tickets with cooldowns, staff roles, and auto HTML transcript archiving." },
+      { title: "Anti-Nuke & Honeypot", desc: "Auto-Ban trap channels, raid defense, incident reports, and automatic binding/memory cleanup." },
+      { title: "Weighted Giveaways & Roles", desc: "Message-gated weighted raffles plus persistent self-role panels synced with live server roles." },
+      { title: "Music & Components V2", desc: "YouTube/Bilibili audio player via yt-dlp alongside borderless Components V2 announcement cards." }
     ],
     commands: [
-      { cmd: "/help", desc: "Show all available commands" },
-      { cmd: "/ping", desc: "Check bot latency & status" },
-      { cmd: "/userinfo", desc: "Inspect a member profile" },
-      { cmd: "/clear", desc: "Bulk delete recent messages" }
+      { cmd: "/send card", desc: "Borderless Components V2 panel" },
+      { cmd: "/giveaway reroll", desc: "Weighted community giveaways" },
+      { cmd: "/music_cookies", desc: "Hot-reload audio player cookies" },
+      { cmd: "/help", desc: "Browse all 13 bot modules" }
     ]
   },
 
