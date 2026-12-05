@@ -39,7 +39,8 @@
       <button type="button" class="tab-btn active" data-goto="0">01 HOME</button>
       <button type="button" class="tab-btn" data-goto="1">02 ABOUT</button>
       <button type="button" class="tab-btn" data-goto="2">03 CODE</button>
-      <button type="button" class="tab-btn" data-goto="3">04 CONNECT</button>
+      <button type="button" class="tab-btn" data-goto="3">04 BOT</button>
+      <button type="button" class="tab-btn" data-goto="4">05 CONNECT</button>
     </nav>
 
     <div class="top-right">
@@ -77,8 +78,8 @@
 
             <div class="hero-cta-row">
               <button type="button" class="btn-accent" data-goto="1">About Me →</button>
-              <button type="button" class="btn-outline" data-goto="2">Tech Stack</button>
-              <button type="button" class="btn-outline" data-goto="3">Discord</button>
+              <button type="button" class="btn-outline" data-goto="3">My Discord Bot</button>
+              <button type="button" class="btn-outline" data-goto="4">Discord</button>
             </div>
           </div>
         </div>
@@ -152,11 +153,63 @@
         </div>
       </section>
 
-      <!-- PAGE 04: LUNAR CONNECT & OUTRO -->
-      <section class="panel panel-connect" data-index="3">
+      <!-- PAGE 04: DISCORD BOT SHOWCASE -->
+      <section class="panel panel-bot" data-index="3">
+        <div class="panel-inner">
+          <div class="section-kicker">04 / DISCORD BOT</div>
+          <h2 class="section-heading">My <span class="accent-text">Discord Bot</span></h2>
+
+          <div class="bot-grid">
+            <!-- Left: Bot Identity Card -->
+            <div class="card bot-profile-card">
+              <div class="card-bar">
+                <span class="card-dot"></span>
+                <span>BOT PROFILE</span>
+                <span class="card-meta" id="botStatus">Online · 24/7</span>
+              </div>
+              <div class="bot-profile-body">
+                <div class="bot-head">
+                  <div class="bot-avatar" id="botAvatar"></div>
+                  <div>
+                    <div class="bot-name-row">
+                      <h3 class="bot-name" id="botName">LuoYue Bot</h3>
+                      <span class="bot-badge" id="botBadge">APP ✓</span>
+                    </div>
+                    <p class="bot-tagline" id="botTagline"></p>
+                  </div>
+                </div>
+
+                <div class="bot-stats" id="botStats"></div>
+
+                <div class="bot-actions">
+                  <a class="btn-accent" id="botInviteBtn" href="#" target="_blank" rel="noopener noreferrer">Invite Bot ↗</a>
+                  <button type="button" class="btn-outline" data-goto="4">Contact Dev</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Features & Commands -->
+            <div class="bot-right-col">
+              <div class="bot-features-grid" id="botFeatures"></div>
+
+              <div class="card bot-cmd-card">
+                <div class="card-bar">
+                  <span class="card-dot violet"></span>
+                  <span>COMMANDS</span>
+                  <span class="card-meta">CLICK TO COPY</span>
+                </div>
+                <div class="bot-cmd-list" id="botCommands"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 05: LUNAR CONNECT & OUTRO -->
+      <section class="panel panel-connect" data-index="4">
         <div class="panel-inner connect-layout">
           <div class="connect-left">
-            <div class="section-kicker">04 / CONNECT</div>
+            <div class="section-kicker">05 / CONNECT</div>
             <h2 class="section-heading">Find Me <span class="accent-text">★☾</span></h2>
             <p class="outro-line" id="outroHeading"></p>
 

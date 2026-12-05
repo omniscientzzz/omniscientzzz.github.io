@@ -108,7 +108,55 @@
       )
       .join("");
 
-    // Panel 04: Connect
+    // Panel 04: Discord Bot Showcase
+    if (cfg.bot) {
+      document.getElementById("botName").textContent = cfg.bot.name;
+      document.getElementById("botBadge").textContent = cfg.bot.badge || "APP ✓";
+      document.getElementById("botStatus").textContent = cfg.bot.status || "Online";
+      document.getElementById("botTagline").textContent = cfg.bot.tagline;
+      const inviteBtn = document.getElementById("botInviteBtn");
+      inviteBtn.href = cfg.bot.inviteUrl || "#";
+
+      const botAvEl = document.getElementById("botAvatar");
+      botAvEl.innerHTML = cfg.bot.avatarUrl
+        ? `<img src="${esc(cfg.bot.avatarUrl)}" alt="${esc(cfg.bot.name)}" />`
+        : `<span>☾</span>`;
+
+      document.getElementById("botStats").innerHTML = cfg.bot.stats
+        .map(
+          (st) => `
+          <div class="bot-stat-box">
+            <span class="bot-stat-label">${esc(st.label)}</span>
+            <span class="bot-stat-val">${esc(st.value)}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("botFeatures").innerHTML = cfg.bot.features
+        .map(
+          (f) => `
+          <div class="card bot-feat-card">
+            <div class="bot-feat-title">${esc(f.title)}</div>
+            <div class="bot-feat-desc">${esc(f.desc)}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("botCommands").innerHTML = cfg.bot.commands
+        .map(
+          (c) => `
+          <button type="button" class="bot-cmd-btn" data-copy-cmd="${esc(c.cmd)}">
+            <span class="bot-cmd-name">${esc(c.cmd)}</span>
+            <span class="bot-cmd-desc">${esc(c.desc)}</span>
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    // Panel 05: Connect
     document.getElementById("outroHeading").textContent = cfg.outro.heading;
     document.getElementById("endCopyright").textContent = cfg.outro.copyright;
     document.getElementById("socialsList").innerHTML = cfg.socials
@@ -209,7 +257,17 @@
 
   document.addEventListener("click", (e) => {
     const gotoBtn = e.target.closest("[data-goto]");
-    if (gotoBtn) goToPanel(Number(gotoBtn.dataset.goto));
+    if (gotoBtn) {
+      goToPanel(Number(gotoBtn.dataset.goto));
+      return;
+    }
+
+    const cmdBtn = e.target.closest("[data-copy-cmd]");
+    if (cmdBtn) {
+      const cmd = cmdBtn.dataset.copyCmd;
+      navigator.clipboard?.writeText(cmd).catch(() => {});
+      showToast(`Copied command: ${cmd}`);
+    }
   });
 
   window.addEventListener("keydown", (e) => {

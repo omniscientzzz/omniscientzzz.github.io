@@ -80,7 +80,34 @@ window.SITE_CONFIG = {
     }
   ],
 
-  // Panel 04 — Social Links
+  // Panel 04 — Discord Bot Showcase (edit your bot info here!)
+  bot: {
+    name: "LuoYue Bot",
+    badge: "APP ✓",
+    status: "Online · 24/7",
+    avatarUrl: "",
+    tagline: "A fast, lightweight Discord bot built with Python for server utility, moderation, and custom commands.",
+    inviteUrl: "https://discord.com/users/1340667322020397116",
+    stats: [
+      { label: "STACK", value: "Python / discord.py" },
+      { label: "COMMANDS", value: "Slash (/)" },
+      { label: "UPTIME", value: "99.9%" }
+    ],
+    features: [
+      { title: "Slash Commands", desc: "Clean native /commands with autocomplete and fast response." },
+      { title: "Server Utility", desc: "Auto-roles, welcome cards, and quick moderation tools." },
+      { title: "Custom Modules", desc: "Modular cogs built to add new features without downtime." },
+      { title: "Low Latency", desc: "Optimized async Python event loop for instant feedback." }
+    ],
+    commands: [
+      { cmd: "/help", desc: "Show all available commands" },
+      { cmd: "/ping", desc: "Check bot latency & status" },
+      { cmd: "/userinfo", desc: "Inspect a member profile" },
+      { cmd: "/clear", desc: "Bulk delete recent messages" }
+    ]
+  },
+
+  // Panel 05 — Social Links
   discordId: "1340667322020397116",
   socials: [
     {

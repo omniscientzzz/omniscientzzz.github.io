@@ -662,7 +662,187 @@ button { cursor: pointer; }
   transform: translateY(-2px);
 }
 
-/* ===== PAGE 04: LUNAR CONNECT ===== */
+/* ===== PAGE 04: DISCORD BOT SHOWCASE ===== */
+.bot-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.2fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.bot-profile-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.bot-profile-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.bot-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.bot-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  background: linear-gradient(135deg, rgba(224, 77, 104, 0.22), rgba(162, 132, 246, 0.26));
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1.4rem;
+}
+
+.bot-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bot-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.bot-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.bot-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #5865f2;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.bot-tagline {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.bot-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bot-stat-box {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+}
+
+.bot-stat-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mute);
+  margin-bottom: 4px;
+}
+
+.bot-stat-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bot-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bot-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bot-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bot-feat-card {
+  padding: 15px 16px;
+}
+
+.bot-feat-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.bot-feat-desc {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.bot-cmd-list {
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bot-cmd-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  text-align: left;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.bot-cmd-btn:hover {
+  border-color: var(--violet);
+  transform: translateY(-2px);
+}
+
+.bot-cmd-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--crimson);
+}
+
+.bot-cmd-desc {
+  font-size: 11px;
+  color: var(--mute);
+}
+
+/* ===== PAGE 05: LUNAR CONNECT ===== */
 .connect-layout {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -984,9 +1164,14 @@ button { cursor: pointer; }
   .hero-layout,
   .dossier-grid,
   .workspace-grid,
+  .bot-grid,
   .connect-layout {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+  .bot-features-grid,
+  .bot-cmd-list {
+    grid-template-columns: 1fr;
   }
   .panel {
     align-items: flex-start;
