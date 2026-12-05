@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Background Video Layer -->
@@ -157,7 +157,7 @@
       <section class="panel panel-bot" data-index="3">
         <div class="panel-inner">
           <div class="section-kicker">04 / DISCORD BOT</div>
-          <h2 class="section-heading">My <span class="accent-text">Discord Bot</span></h2>
+          <h2 class="section-heading">Xiaoyue <span class="accent-text">Discord Bot</span></h2>
 
           <div class="bot-grid">
             <!-- Left: Bot Identity Card -->
@@ -165,14 +165,14 @@
               <div class="card-bar">
                 <span class="card-dot"></span>
                 <span>BOT PROFILE</span>
-                <span class="card-meta" id="botStatus">Online · 24/7</span>
+                <span class="card-meta" id="botStatus">13 Cogs · Python 3</span>
               </div>
               <div class="bot-profile-body">
                 <div class="bot-head">
                   <div class="bot-avatar" id="botAvatar"></div>
                   <div>
                     <div class="bot-name-row">
-                      <h3 class="bot-name" id="botName">LuoYue Bot</h3>
+                      <h3 class="bot-name" id="botName">Xiaoyue (小玥)</h3>
                       <span class="bot-badge" id="botBadge">APP ✓</span>
                     </div>
                     <p class="bot-tagline" id="botTagline"></p>
@@ -188,18 +188,15 @@
               </div>
             </div>
 
-            <!-- Right: Features & Commands -->
-            <div class="bot-right-col">
-              <div class="bot-features-grid" id="botFeatures"></div>
-
-              <div class="card bot-cmd-card">
-                <div class="card-bar">
-                  <span class="card-dot violet"></span>
-                  <span>COMMANDS</span>
-                  <span class="card-meta">CLICK TO COPY</span>
-                </div>
-                <div class="bot-cmd-list" id="botCommands"></div>
+            <!-- Right: Interactive Discord Feature Preview -->
+            <div class="card bot-preview-card">
+              <div class="card-bar">
+                <span class="card-dot violet"></span>
+                <span>FEATURE PREVIEW</span>
+                <div class="bot-demo-tabs" id="botDemoTabs"></div>
               </div>
+
+              <div class="dc-mock-body" id="botDemoStage"></div>
             </div>
           </div>
         </div>
@@ -291,7 +288,7 @@
 
   <audio id="bgAudio" loop preload="metadata"></audio>
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

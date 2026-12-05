@@ -108,7 +108,7 @@
       )
       .join("");
 
-    // Panel 04: Discord Bot Showcase
+    // Panel 04: Discord Bot Showcase + Interactive Feature Preview
     if (cfg.bot) {
       document.getElementById("botName").textContent = cfg.bot.name;
       document.getElementById("botBadge").textContent = cfg.bot.badge || "APP ✓";
@@ -118,9 +118,10 @@
       inviteBtn.href = cfg.bot.inviteUrl || "#";
 
       const botAvEl = document.getElementById("botAvatar");
-      botAvEl.innerHTML = cfg.bot.avatarUrl
+      const avMarkup = cfg.bot.avatarUrl
         ? `<img src="${esc(cfg.bot.avatarUrl)}" alt="${esc(cfg.bot.name)}" />`
         : `<span>☾</span>`;
+      botAvEl.innerHTML = avMarkup;
 
       document.getElementById("botStats").innerHTML = cfg.bot.stats
         .map(
@@ -133,27 +134,69 @@
         )
         .join("");
 
-      document.getElementById("botFeatures").innerHTML = cfg.bot.features
-        .map(
-          (f) => `
-          <div class="card bot-feat-card">
-            <div class="bot-feat-title">${esc(f.title)}</div>
-            <div class="bot-feat-desc">${esc(f.desc)}</div>
-          </div>
-        `
-        )
-        .join("");
+      const tabsEl = document.getElementById("botDemoTabs");
+      const stageEl = document.getElementById("botDemoStage");
+      const demos = cfg.bot.demos || [];
+      let activeDemoIdx = 0;
 
-      document.getElementById("botCommands").innerHTML = cfg.bot.commands
-        .map(
-          (c) => `
-          <button type="button" class="bot-cmd-btn" data-copy-cmd="${esc(c.cmd)}">
-            <span class="bot-cmd-name">${esc(c.cmd)}</span>
-            <span class="bot-cmd-desc">${esc(c.desc)}</span>
-          </button>
-        `
-        )
-        .join("");
+      function renderBotDemo(idx) {
+        activeDemoIdx = idx;
+        const d = demos[idx];
+        if (!d) return;
+
+        tabsEl.innerHTML = demos
+          .map(
+            (item, i) =>
+              `<button type="button" class="bot-demo-tab ${i === activeDemoIdx ? "active" : ""}" data-bot-demo="${i}">${esc(item.tab)}</button>`
+          )
+          .join("");
+
+        stageEl.innerHTML = `
+          <div class="dc-channel-row">
+            <span>${esc(d.channel)}</span>
+            <button type="button" class="dc-cmd-chip" data-copy-cmd="${esc(d.command)}" title="Click to copy command">${esc(d.command)} ⧉</button>
+          </div>
+          <div class="dc-msg-row">
+            <div class="dc-mini-av">${avMarkup}</div>
+            <div class="dc-msg-content">
+              <div class="dc-msg-head">
+                <span class="dc-msg-author">${esc(cfg.bot.name)}</span>
+                <span class="bot-badge">${esc(cfg.bot.badge || "APP ✓")}</span>
+                <span class="dc-msg-time">LIVE PREVIEW</span>
+              </div>
+              <div class="dc-embed">
+                <div class="dc-embed-title">${esc(d.title)}</div>
+                <p class="dc-embed-desc">${esc(d.desc)}</p>
+                <div class="dc-embed-fields">
+                  ${d.fields
+                    .map(
+                      (f) => `
+                      <div>
+                        <span class="dc-field-name">${esc(f.name)}</span>
+                        <span class="dc-field-val">${esc(f.value)}</span>
+                      </div>
+                    `
+                    )
+                    .join("")}
+                </div>
+                <button type="button" class="dc-embed-btn" data-demo-action="${esc(d.title)}">${esc(d.ctaLabel)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      tabsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-bot-demo]");
+        if (btn) renderBotDemo(Number(btn.dataset.botDemo));
+      });
+
+      stageEl.addEventListener("click", (e) => {
+        const act = e.target.closest("[data-demo-action]");
+        if (act) showToast(`Preview: ${act.dataset.demoAction} ready on Discord`);
+      });
+
+      renderBotDemo(0);
     }
 
     // Panel 05: Connect

@@ -86,24 +86,67 @@ window.SITE_CONFIG = {
     badge: "APP ✓",
     status: "13 Cogs · Python 3",
     avatarUrl: "./assets/xiaoyue.jpg",
-    tagline: "A high-performance, modular Discord community & security bot built with Python and discord.py — featuring tickets, anti-nuke protection, weighted giveaways, music, and Components V2.",
+    tagline: "Modular Discord community & security bot built with Python and discord.py.",
     inviteUrl: "https://discord.com/oauth2/authorize?client_id=1567209827011395644&permissions=8&integration_type=0&scope=bot",
     stats: [
-      { label: "STACK", value: "Python / discord.py" },
-      { label: "MODULES", value: "13 Cogs + SQLite" },
-      { label: "ENGINE", value: "yt-dlp · Comp V2" }
+      { label: "STACK", value: "Python 3" },
+      { label: "MODULES", value: "13 Cogs" },
+      { label: "UI", value: "Comp V2" }
     ],
-    features: [
-      { title: "Ticket Center & Transcripts", desc: "Multi-panel support tickets with cooldowns, staff roles, and auto HTML transcript archiving." },
-      { title: "Anti-Nuke & Honeypot", desc: "Auto-Ban trap channels, raid defense, incident reports, and automatic binding/memory cleanup." },
-      { title: "Weighted Giveaways & Roles", desc: "Message-gated weighted raffles plus persistent self-role panels synced with live server roles." },
-      { title: "Music & Components V2", desc: "YouTube/Bilibili audio player via yt-dlp alongside borderless Components V2 announcement cards." }
-    ],
-    commands: [
-      { cmd: "/send card", desc: "Borderless Components V2 panel" },
-      { cmd: "/giveaway reroll", desc: "Weighted community giveaways" },
-      { cmd: "/music_cookies", desc: "Hot-reload audio player cookies" },
-      { cmd: "/help", desc: "Browse all 13 bot modules" }
+    // Interactive feature preview tabs (shown as live Discord-style cards)
+    demos: [
+      {
+        id: "ticket",
+        tab: "Ticket",
+        command: "/ticket setup",
+        channel: "#support-desk",
+        title: "Support Ticket Center",
+        desc: "Multi-panel ticket system (up to 3 panels per server) with staff role access, anti-spam cooldowns, and automatic HTML transcript archiving on close.",
+        fields: [
+          { name: "Panels", value: "Up to 3 independent panels" },
+          { name: "Archive", value: "Auto HTML transcript export" }
+        ],
+        ctaLabel: "Open Ticket"
+      },
+      {
+        id: "antinuke",
+        tab: "Anti-Nuke",
+        command: "/autoban setup",
+        channel: "#security-logs",
+        title: "Anti-Nuke & Honeypot Sentinel",
+        desc: "Real-time raid defense with honeypot trap channels, automatic role stripping on suspicious mass actions, and structured incident reports.",
+        fields: [
+          { name: "Honeypot", value: "Instant ban on trap channel triggers" },
+          { name: "Recovery", value: "Stripped-role log & incident vault" }
+        ],
+        ctaLabel: "Guard Active"
+      },
+      {
+        id: "giveaway",
+        tab: "Giveaway",
+        command: "/giveaway reroll",
+        channel: "#giveaways",
+        title: "Weighted Giveaways Engine",
+        desc: "Activity-gated giveaways that count messages only after start, with proportional message-weighted odds and anti-spam batched winner mentions.",
+        fields: [
+          { name: "Fairness", value: "Weighted by live chat activity" },
+          { name: "Persistence", value: "Auto-resumes after bot restart" }
+        ],
+        ctaLabel: "Join Giveaway"
+      },
+      {
+        id: "music",
+        tab: "Music",
+        command: "/play",
+        channel: "#music-room",
+        title: "High-Quality Music Player",
+        desc: "Powered by yt-dlp supporting YouTube playlists & Bilibili streams, featuring a clean button panel (50%/100%/150% volume, loop) and auto-leave idle saver.",
+        fields: [
+          { name: "Sources", value: "YouTube · Playlists · Bilibili" },
+          { name: "Controls", value: "Loop · Skip · Volume · Hot Cookies" }
+        ],
+        ctaLabel: "Now Playing"
+      }
     ]
   },
 

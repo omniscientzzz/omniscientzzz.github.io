@@ -777,70 +777,171 @@ button { cursor: pointer; }
   gap: 10px;
 }
 
-.bot-right-col {
+.bot-preview-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.bot-demo-tabs {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.bot-demo-tab {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mute);
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.bot-demo-tab:hover {
+  color: var(--ink);
+}
+
+.bot-demo-tab.active {
+  background: rgba(162, 132, 246, 0.16);
+  border-color: rgba(162, 132, 246, 0.45);
+  color: var(--ink);
+}
+
+.dc-mock-body {
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  flex: 1;
 }
 
-.bot-features-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.dc-channel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mute);
+}
+
+.dc-cmd-chip {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--crimson);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  transition: border-color 0.18s ease;
+}
+
+.dc-cmd-chip:hover {
+  border-color: var(--crimson);
+}
+
+.dc-msg-row {
+  display: flex;
+  align-items: flex-start;
   gap: 12px;
 }
 
-.bot-feat-card {
-  padding: 15px 16px;
+.dc-mini-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
 }
 
-.bot-feat-title {
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 4px;
+.dc-mini-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
-.bot-feat-desc {
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--ink-2);
+.dc-msg-content {
+  flex: 1;
+  min-width: 0;
 }
 
-.bot-cmd-list {
-  padding: 12px 14px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.bot-cmd-btn {
+.dc-msg-head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.dc-msg-author {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.dc-msg-time {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mute);
+}
+
+.dc-embed {
+  padding: 16px;
+  border-radius: 12px;
   background: var(--card-2);
   border: 1px solid var(--border);
-  text-align: left;
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  border-left: 3px solid var(--violet);
 }
 
-.bot-cmd-btn:hover {
-  border-color: var(--violet);
-  transform: translateY(-2px);
+.dc-embed-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
 
-.bot-cmd-name {
+.dc-embed-desc {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.dc-embed-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dc-field-name {
+  display: block;
   font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mute);
+  margin-bottom: 2px;
+}
+
+.dc-field-val {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dc-embed-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: #5865f2;
+  color: #fff;
   font-size: 12px;
   font-weight: 600;
-  color: var(--crimson);
+  transition: opacity 0.18s ease;
 }
 
-.bot-cmd-desc {
-  font-size: 11px;
-  color: var(--mute);
+.dc-embed-btn:hover {
+  opacity: 0.9;
 }
 
 /* ===== PAGE 05: LUNAR CONNECT ===== */
