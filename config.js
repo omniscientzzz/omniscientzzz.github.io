@@ -87,7 +87,7 @@ window.SITE_CONFIG = {
     status: "13 Cogs · Python 3",
     avatarUrl: "./assets/xiaoyue.jpg",
     tagline: "A high-performance, modular Discord community & security bot built with Python and discord.py — featuring tickets, anti-nuke protection, weighted giveaways, music, and Components V2.",
-    inviteUrl: "https://discord.com/users/1340667322020397116",
+    inviteUrl: "https://discord.com/oauth2/authorize?client_id=1567209827011395644&permissions=8&integration_type=0&scope=bot",
     stats: [
       { label: "STACK", value: "Python / discord.py" },
       { label: "MODULES", value: "13 Cogs + SQLite" },
